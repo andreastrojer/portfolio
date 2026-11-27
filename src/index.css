@@ -456,9 +456,14 @@ main[data-page="home"] [data-framer-name="Hero Section"] > .framer-1merria::afte
   .c-bottom { padding-top: 64px; font-size: 12px; }
 }
 
-/* Projektübersicht + Projektdetail: Header in #101B21 statt Blau (wie die Kontaktseite) */
+/* Projektübersicht + Projektdetail: Header in Deep Twilight mit blauem Leuchten (Print-Design) */
 main[data-page="projects"] > * > *:first-child,
-main[data-page="detail"] [data-framer-name="Hero Section"] { background-color: #101b21 !important; }
+main[data-page="detail"] [data-framer-name="Hero Section"] {
+  background-color: #04004a !important;
+  background-image:
+    radial-gradient(ellipse 55% 60% at 12% 105%, rgba(84, 110, 214, 0.85), rgba(40, 52, 160, 0.55) 45%, rgba(4, 0, 74, 0) 100%),
+    radial-gradient(ellipse 40% 50% at 92% 20%, rgba(60, 80, 190, 0.45), rgba(4, 0, 74, 0) 100%) !important;
+}
 
 /* Footer: Instagram entfernt (alle Geräte) */
 .framer-footer a[href*="instagram.com"],
@@ -602,7 +607,7 @@ main[data-page="home"] [data-framer-name="Service Section"] { display: none !imp
   background: radial-gradient(closest-side, rgba(84, 110, 214, 0.9), rgba(40, 52, 160, 0.7) 45%, rgba(4, 0, 74, 0) 100%);
   filter: blur(60px); transform: rotate(-12deg);
 }
-.cf__band { background: transparent; color: #e4e7ed; padding-top: 56px; }
+.cf__band { background: transparent; color: #e4e7ed; padding-top: 56px; border-radius: 40px 40px 0 0; }
 .cf__label { color: rgba(228, 231, 237, 0.6); font-weight: 700; letter-spacing: 0.08em; font-size: 12px; }
 .cf__link, .cf__text { color: #e4e7ed; }
 .cf__sub { color: rgba(228, 231, 237, 0.7); }
@@ -610,3 +615,19 @@ main[data-page="home"] [data-framer-name="Service Section"] { display: none !imp
 .cf__bottom button:hover { color: #e4e7ed; }
 .cf__band:focus-visible { outline-color: #e4e7ed; }
 @media (hover: hover) { .cf__band:hover { background: rgba(16, 27, 33, 0.35); } }
+
+/* Footer: oben abgerundet, liegt auf dem hellen Grund wie die dunklen Bereiche darüber */
+/* Fläche als Pseudo-Element, damit der Rand außen hell bleibt (nicht die Seitenfarbe dahinter) */
+.cf { margin: 0; padding: 24px 12px 0; background: #e4e7ed; }
+.cf::after {
+  content: ""; position: absolute; inset: 24px 12px 0; z-index: -2; border-radius: 40px 40px 0 0;
+  background: radial-gradient(ellipse 45% 70% at 88% 100%, rgba(84, 110, 214, 0.8), rgba(40, 52, 160, 0.5) 45%, rgba(4, 0, 74, 0) 100%), #04004a;
+}
+.cf::before { display: none; }
+.cf__band { clip-path: inset(0 round 40px 40px 0 0); }
+.cf__grid, .cf__bottom { padding-left: 32px; padding-right: 32px; }
+@media (max-width: 809.98px) {
+  .cf { padding: 12px 8px 0; }
+  .cf::after { inset: 12px 8px 0; border-radius: 28px 28px 0 0; }
+  .cf__grid, .cf__bottom { padding-left: 24px; padding-right: 24px; }
+}

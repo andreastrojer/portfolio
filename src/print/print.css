@@ -121,3 +121,10 @@
   .pd-glow--about { width: 160vw; height: 70vw; left: -60vw; }
   .pd-glow--fields { width: 130vw; height: 30vw; right: -40vw; }
 }
+
+/* Übergänge: dunkle Bereiche als abgerundete Flächen, die auf dem hellen Grund liegen (kein harter Schnitt) */
+.pd { background: var(--pl); padding-top: 24px; }
+.pd-sec--dark { margin: 0 12px; border-radius: 40px; }
+.pd-sec--dark + .pd-sec--light, .pd-sec--light + .pd-sec--dark { margin-top: 0; }
+.pd-sec--light { padding-top: 56px; }
+@media (max-width: 809.98px) { .pd-sec--dark { margin: 0 8px; border-radius: 28px; } .pd { padding-top: 12px; } }
