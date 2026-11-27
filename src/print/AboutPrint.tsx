@@ -24,11 +24,7 @@ const SKILLS: [string, string[]][] = [
   ['Code', ['typescript', 'react', 'nextdotjs', 'tailwindcss', 'nodedotjs', 'laravel']],
   ['Daten & Betrieb', ['postgresql', 'prisma', 'sanity', 'supabase', 'docker', 'vercel']],
 ]
-const MORE: [string, string][] = [
-  ['Außerdem', 'HTML · CSS · JavaScript · Git · GitLab · Quickbase · proALPHA · List & Label'],
-  ['Stärken', 'Teamfähigkeit · Selbstständigkeit · Genauigkeit'],
-  ['Interessen', 'Tennis · Formel 1 · Gym · Laufen'],
-]
+const MORE = ['html5', 'css', 'javascript', 'git', 'gitlab', 'qb', 'pa', 'll']
 
 type Entry = { date: string; dur?: string; org: string; role: string; text: string; now?: boolean }
 const SCHOOL: Entry[] = [
@@ -57,7 +53,8 @@ const WORK: Entry[] = [
 ]
 
 function Tool({ id }: { id: string }) {
-  const adobe: Record<string, string> = { id: 'Id', ai: 'Ai', ps: 'Ps', xd: 'Xd' }
+  // ohne eigenes Logo: Kürzel im abgerundeten Kästchen (wie die Adobe-Programme)
+  const adobe: Record<string, string> = { id: 'Id', ai: 'Ai', ps: 'Ps', xd: 'Xd', qb: 'Qb', pa: 'pA', ll: 'LL' }
   return (
     <li className="pd-tool">
       {adobe[id] ? (
@@ -120,10 +117,6 @@ export default function AboutPrint() {
       {/* ───────── Über mich · dunkel ───────── */}
       <section id="ueber-mich" className="pd-sec pd-sec--dark pd-about">
         <div className="pd-glow pd-glow--about" aria-hidden="true" />
-        <div className="pd-head">
-          <span>Über mich</span>
-          <span>Andreas Trojer</span>
-        </div>
         <div className="pd-about__grid">
           <div className="pd-about__text">
             <h2 className="pd-big pd-big--fit pd-reveal">
@@ -185,10 +178,6 @@ export default function AboutPrint() {
       {/* ───────── Kompetenzfelder · hell, Wortliste mit Farbverlauf ───────── */}
       <section className="pd-sec pd-sec--light pd-fields">
         <div className="pd-glow pd-glow--fields" aria-hidden="true" />
-        <div className="pd-head">
-          <span>Kompetenzfelder</span>
-          <span>05</span>
-        </div>
         <h2 className="pd-fields__list pd-reveal">
           {FIELDS.map((w) => (
             <span key={w}>{w}</span>
@@ -200,10 +189,6 @@ export default function AboutPrint() {
       {/* ───────── Können · dunkel, echte Logos ───────── */}
       <section className="pd-sec pd-sec--dark pd-skills">
         <div className="pd-glow pd-glow--skills" aria-hidden="true" />
-        <div className="pd-head">
-          <span>Programmskills</span>
-          <span>Werkzeuge</span>
-        </div>
         <h2 className="pd-big pd-reveal">Können</h2>
         <div className="pd-skills__grid">
           {SKILLS.map(([k, ids]) => (
@@ -217,23 +202,19 @@ export default function AboutPrint() {
             </div>
           ))}
         </div>
-        <div className="pd-skills__more">
-          {MORE.map(([k, v]) => (
-            <div key={k} className="pd-reveal">
-              <p className="pd-kicker">{k}</p>
-              <p className="pd-body">{v}</p>
-            </div>
-          ))}
+        <div className="pd-skills__more pd-reveal">
+          <p className="pd-kicker">Außerdem</p>
+          <ul className="pd-tools pd-tools--row">
+            {MORE.map((id) => (
+              <Tool key={id} id={id} />
+            ))}
+          </ul>
         </div>
       </section>
 
       {/* ───────── Werdegang · hell ───────── */}
       <section className="pd-sec pd-sec--light pd-path">
         <div className="pd-glow pd-glow--path" aria-hidden="true" />
-        <div className="pd-head">
-          <span>Werdegang</span>
-          <span>2018 – 2027</span>
-        </div>
         <h2 className="pd-big pd-reveal">Werdegang</h2>
         <div className="pd-path__grid">
           <Timeline title="Ausbildung" items={SCHOOL} />

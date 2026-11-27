@@ -48,5 +48,8 @@ export const ICON_NAMES: Record<string, string> = {
  "id": "InDesign",
  "ai": "Illustrator",
  "ps": "Photoshop",
- "xd": "Adobe XD"
+ "xd": "Adobe XD",
+ "qb": "Quickbase",
+ "pa": "proALPHA",
+ "ll": "List & Label"
 }
