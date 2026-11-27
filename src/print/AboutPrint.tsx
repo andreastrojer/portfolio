@@ -183,7 +183,6 @@ export default function AboutPrint() {
             <span key={w}>{w}</span>
           ))}
         </h2>
-        <p className="pd-lead pd-fields__claim pd-reveal">Fünf Felder, ein Anspruch: Gestaltung, die sich sauber umsetzen lässt.</p>
       </section>
 
       {/* ───────── Können · dunkel, echte Logos ───────── */}
