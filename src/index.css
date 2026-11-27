@@ -589,3 +589,24 @@ main[data-page="detail"] [data-framer-name="Hero Section"] { background-color: #
 [data-framer-name="Service Section"] > [data-framer-name="Content"] { padding-top: 48px !important; padding-bottom: 96px !important; }
 [data-framer-name="Service Section"] [data-framer-name="Wrapper"] { gap: 16px !important; }
 [data-framer-name="Service Section"] h1 { --framer-text-color: #04004a !important; color: #04004a !important; }
+
+/* Startseite: Framer-Bereiche „About“ und „Service“ werden durch src/print/AboutPrint.tsx ersetzt */
+main[data-page="home"] [data-framer-name="About Section"],
+main[data-page="home"] [data-framer-name="Service Section"] { display: none !important; }
+
+/* Footer (Kontakt) im Print-Design: Deep Twilight mit blauem Leuchten, Schrift Platinum */
+.cf { background: #04004a; color: #e4e7ed; overflow: hidden; isolation: isolate; }
+.cf::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: 90vw; height: 30vw; right: -25vw; bottom: -6vw; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(84, 110, 214, 0.9), rgba(40, 52, 160, 0.7) 45%, rgba(4, 0, 74, 0) 100%);
+  filter: blur(60px); transform: rotate(-12deg);
+}
+.cf__band { background: transparent; color: #e4e7ed; padding-top: 56px; }
+.cf__label { color: rgba(228, 231, 237, 0.6); font-weight: 700; letter-spacing: 0.08em; font-size: 12px; }
+.cf__link, .cf__text { color: #e4e7ed; }
+.cf__sub { color: rgba(228, 231, 237, 0.7); }
+.cf__bottom { color: rgba(228, 231, 237, 0.6); padding-bottom: 32px; }
+.cf__bottom button:hover { color: #e4e7ed; }
+.cf__band:focus-visible { outline-color: #e4e7ed; }
+@media (hover: hover) { .cf__band:hover { background: rgba(16, 27, 33, 0.35); } }

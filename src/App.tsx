@@ -17,6 +17,7 @@ import ProjectDetail from './ProjectDetail'
 import { toCmsSlug } from './slugs'
 import { useFitHeadlines } from './fitHeadlines'
 import MobileHero from './MobileHero'
+import AboutPrint from './print/AboutPrint'
 
 const FULL = { style: { width: '100%' } } as const
 
@@ -63,6 +64,8 @@ export default function App() {
       <main style={{ width: '100%' }} data-page={path === '/' ? 'home' : path === '/projects' ? 'projects' : path.startsWith('/projects/') ? 'detail' : path.slice(1)}>
         {path === '/' && <MobileHero />}
         <Page path={path} />
+        {/* ab „Über mich“: eigener Bereich im Print-Design (ersetzt Framer „About“ + „Service“) */}
+        {path === '/' && <AboutPrint />}
       </main>
       {/* Footer = Kontakt (ersetzt die frühere Kontaktseite) */}
       <ContactFooter />

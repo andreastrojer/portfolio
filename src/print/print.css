@@ -1,0 +1,123 @@
+/* ───────── Startseite ab „Über mich“ im Print-Design (Leporello / Lebenslauf) ─────────
+   Farben: Deep Twilight #04004A · Ink Black #101B21 · Platinum #E4E7ED · Schrift Geist */
+.pd {
+  --tw: #04004a; --ink: #101b21; --pl: #e4e7ed;
+  --gut: 20px;
+  font-family: "Geist", "Geist Placeholder", Inter, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.pd-sec { position: relative; overflow: hidden; isolation: isolate; padding: 28px var(--gut) 120px; container-type: inline-size; }
+.pd-sec--dark { background: var(--tw); color: var(--pl); }
+.pd-sec--light { background: var(--pl); color: var(--tw); }
+
+/* Weiche Farbverläufe wie im Print (unscharfe, gedrehte Ellipsen) */
+.pd-glow { position: absolute; z-index: -1; pointer-events: none; border-radius: 50%; filter: blur(60px); transform: rotate(var(--r, -10deg)); }
+.pd-sec--dark .pd-glow {
+  background: radial-gradient(closest-side, rgba(84, 110, 214, 0.95), rgba(40, 52, 160, 0.75) 45%, rgba(4, 0, 74, 0) 100%);
+}
+.pd-sec--light .pd-glow {
+  background: linear-gradient(90deg, #04004a 0%, #1f2d8f 30%, #4f66c9 62%, rgba(190, 199, 236, 0.9) 85%, rgba(228, 231, 237, 0) 100%);
+  -webkit-mask: radial-gradient(closest-side, #000 35%, transparent 100%); mask: radial-gradient(closest-side, #000 35%, transparent 100%);
+  filter: blur(34px);
+}
+.pd-glow--about  { width: 95vw; height: 34vw; left: -28vw; top: 52%; --r: -18deg; opacity: 0.9; }
+.pd-glow--fields { width: 78vw; height: 15vw; right: -14vw; top: 30%; --r: -8deg; }
+.pd-glow--skills { width: 85vw; height: 26vw; right: -30vw; top: 8%; --r: 14deg; opacity: 0.85; }
+.pd-glow--path   { width: 60vw; height: 11vw; right: -22vw; top: 18%; --r: -6deg; }
+
+/* Kopfzeile wie im Brand-Deck */
+.pd-head {
+  display: flex; justify-content: space-between; gap: 16px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: clamp(32px, 5vw, 72px);
+}
+.pd-kicker { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Große Versalien */
+.pd-big {
+  margin: 0; font-weight: 900; text-transform: uppercase;
+  font-size: min(14.5cqi, 220px); line-height: 0.86; letter-spacing: -0.035em;   /* WERDEGANG = volle Breite */
+}
+.pd-about__text { container-type: inline-size; }
+.pd-about__text .pd-big { font-size: min(20.5cqi, 200px); }                         /* ANDREAS. = Spaltenbreite */
+.pd-big > span { display: block; }
+.pd-lead { margin: 0; max-width: 34em; font-size: clamp(19px, 1.7vw, 26px); font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; }
+.pd-body { margin: 0; max-width: 38em; font-size: 16px; font-weight: 500; line-height: 1.55; opacity: 0.85; }
+
+/* Über mich */
+.pd-about__grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.pd-about__text { display: flex; flex-direction: column; gap: 28px; }
+.pd-about__text .pd-big { margin-bottom: 20px; }
+.pd-about__badge { position: relative; height: clamp(560px, 52vw, 760px); margin-top: -28px; }
+.pd-links { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 8px; }
+.pd-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  color: inherit; text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat; padding-bottom: 4px;
+}
+.pd-link__arrow { width: 0.85em; height: 0.85em; transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) { .pd-link:hover .pd-link__arrow { transform: translate(2px, -2px); } }
+
+.pd-stats { list-style: none; margin: 72px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.pd-stats strong { display: block; font-size: clamp(56px, 7vw, 120px); font-weight: 900; line-height: 0.9; letter-spacing: -0.04em; }
+.pd-stats span { display: block; margin-top: 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Kompetenzfelder: Wortliste füllt die Breite (DEVELOPMENT = volle Breite) */
+.pd-fields { container-type: inline-size; padding-bottom: 96px; }
+.pd-fields__list {
+  margin: 0; font-weight: 900; text-transform: uppercase;
+  font-size: 13.5cqi; line-height: 0.9; letter-spacing: -0.035em;
+}
+.pd-fields__list > span { display: block; }
+.pd-fields__claim { margin-top: 56px; }
+
+/* Können */
+.pd-skills .pd-big { margin-bottom: 56px; }
+.pd-skills__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.pd-tools { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 16px; }
+.pd-tool { display: flex; flex-direction: column; gap: 10px; }
+.pd-tool__icon { width: 34px; height: 34px; }
+.pd-tool__adobe {
+  display: grid; place-items: center; width: 34px; height: 34px; box-sizing: border-box;
+  border: 2px solid currentColor; border-radius: 8px; font-size: 15px; font-weight: 700; letter-spacing: -0.02em;
+}
+.pd-tool__name { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.pd-skills__more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 64px; }
+.pd-skills__more .pd-body { margin-top: 10px; }
+
+/* Werdegang */
+.pd-path .pd-big { margin-bottom: 56px; }
+.pd-path__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; }
+.pd-path__title { margin: 0 0 28px; font-size: clamp(32px, 3.4vw, 52px); font-weight: 900; line-height: 0.9; letter-spacing: -0.03em; text-transform: uppercase; }
+.pd-entry { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 20px; padding-bottom: 34px; }
+.pd-entry__date span { display: block; font-size: 15px; font-weight: 700; }
+.pd-entry__date small { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.pd-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.pd-entry__org { margin: 0 0 6px; font-size: 22px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+.pd-entry__text { margin: 12px 0 0; font-size: 15.5px; font-weight: 500; line-height: 1.55; opacity: 0.85; }
+
+/* Einblenden */
+.pd-reveal { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1), transform 900ms cubic-bezier(0.22, 1, 0.36, 1); }
+.pd-reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .pd-reveal { opacity: 1; transform: none; transition: none; } }
+
+/* Tablet */
+@media (max-width: 1199.98px) {
+  .pd-about__grid { grid-template-columns: minmax(0, 1fr); }
+  .pd-about__text .pd-big { font-size: min(15cqi, 200px); }
+  .pd-about__badge { height: 600px; margin-top: 0; }
+  .pd-skills__grid, .pd-skills__more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pd-path__grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+/* Handy */
+@media (max-width: 809.98px) {
+  .pd-sec { padding-bottom: 80px; }
+  .pd-about__grid { grid-template-columns: minmax(0, 1fr); }
+  .pd-about__badge { height: 540px; margin-top: 16px; }
+  .pd-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; margin-top: 40px; }
+  .pd-skills__grid, .pd-skills__more { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .pd-entry { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .pd-glow--about { width: 160vw; height: 70vw; left: -60vw; }
+  .pd-glow--fields { width: 130vw; height: 30vw; right: -40vw; }
+}
