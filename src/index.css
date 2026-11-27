@@ -607,7 +607,7 @@ main[data-page="home"] [data-framer-name="Service Section"] { display: none !imp
   background: radial-gradient(closest-side, rgba(84, 110, 214, 0.9), rgba(40, 52, 160, 0.7) 45%, rgba(4, 0, 74, 0) 100%);
   filter: blur(60px); transform: rotate(-12deg);
 }
-.cf__band { background: transparent; color: #e4e7ed; padding-top: 56px; border-radius: 40px 40px 0 0; }
+.cf__band { background: transparent; color: #e4e7ed; padding-top: 56px; border-radius: 0; }
 .cf__label { color: rgba(228, 231, 237, 0.6); font-weight: 700; letter-spacing: 0.08em; font-size: 12px; }
 .cf__link, .cf__text { color: #e4e7ed; }
 .cf__sub { color: rgba(228, 231, 237, 0.7); }
@@ -618,17 +618,17 @@ main[data-page="home"] [data-framer-name="Service Section"] { display: none !imp
 
 /* Footer: oben abgerundet, liegt auf dem hellen Grund wie die dunklen Bereiche darüber */
 /* Fläche als Pseudo-Element, damit der Rand außen hell bleibt (nicht die Seitenfarbe dahinter) */
-.cf { margin: 0; padding: 24px 12px 0; background: #e4e7ed; }
+.cf { margin: 0; padding: 0; background: #04004a; }
 .cf::after {
-  content: ""; position: absolute; inset: 24px 12px 0; z-index: -2; border-radius: 40px 40px 0 0;
+  content: ""; position: absolute; inset: 0; z-index: -2; border-radius: 0;
   background: radial-gradient(ellipse 45% 70% at 88% 100%, rgba(84, 110, 214, 0.8), rgba(40, 52, 160, 0.5) 45%, rgba(4, 0, 74, 0) 100%), #04004a;
 }
 .cf::before { display: none; }
-.cf__band { clip-path: inset(0 round 40px 40px 0 0); }
-.cf__grid, .cf__bottom { padding-left: 32px; padding-right: 32px; }
+.cf__band { clip-path: none; }
+.cf__grid, .cf__bottom { padding-left: 40px; padding-right: 40px; }
 @media (max-width: 809.98px) {
-  .cf { padding: 12px 8px 0; }
-  .cf::after { inset: 12px 8px 0; border-radius: 28px 28px 0 0; }
+  .cf { padding: 0; }
+  .cf::after { inset: 0; border-radius: 0; }
   .cf__grid, .cf__bottom { padding-left: 24px; padding-right: 24px; }
 }
 

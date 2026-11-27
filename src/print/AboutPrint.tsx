@@ -24,7 +24,7 @@ const SKILLS: [string, string[]][] = [
   ['Code', ['typescript', 'react', 'nextdotjs', 'tailwindcss', 'nodedotjs', 'laravel']],
   ['Daten & Betrieb', ['postgresql', 'prisma', 'sanity', 'supabase', 'docker', 'vercel']],
 ]
-const MORE = ['html5', 'css', 'javascript', 'git', 'gitlab', 'qb', 'pa', 'll']
+const MORE = ['html5', 'css', 'javascript', 'git', 'github', 'gitlab', 'qb', 'pa', 'll']
 
 type Entry = { date: string; dur?: string; org: string; role: string; text: string; now?: boolean }
 const SCHOOL: Entry[] = [

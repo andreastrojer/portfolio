@@ -2,11 +2,12 @@
    Farben: Deep Twilight #04004A · Ink Black #101B21 · Platinum #E4E7ED · Schrift Geist */
 .pd {
   --tw: #04004a; --ink: #101b21; --pl: #e4e7ed;
-  --gut: 20px;
+  --gut: 40px;   /* gleicher Innenabstand hell und dunkel → alle Inhalte auf einer Linie */
   font-family: "Geist", "Geist Placeholder", Inter, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-.pd-sec { position: relative; overflow: hidden; isolation: isolate; padding: clamp(56px, 6vw, 96px) var(--gut) clamp(72px, 8vw, 120px); container-type: inline-size; }
+.pd-sec { position: relative; overflow: hidden; isolation: isolate; padding: clamp(56px, 6vw, 88px) var(--gut); container-type: inline-size; }
+.pd-sec--dark { padding-left: var(--gut); padding-right: var(--gut); }
 .pd-sec--dark { background: var(--tw); color: var(--pl); }
 .pd-sec--light { background: var(--pl); color: var(--tw); }
 
@@ -39,7 +40,7 @@
   font-size: min(10.5cqi, 168px); line-height: 0.88; letter-spacing: -0.035em;   /* WERDEGANG = volle Breite */
 }
 .pd-about__text { container-type: inline-size; }
-.pd-about__text .pd-big { font-size: min(15cqi, 150px); }                         /* ANDREAS. = Spaltenbreite */
+.pd-about__text .pd-big { font-size: min(15cqi, 150px); line-height: 0.96; }                         /* ANDREAS. = Spaltenbreite */
 .pd-big > span { display: block; }
 .pd-lead { margin: 0; max-width: 34em; font-size: clamp(19px, 1.7vw, 26px); font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; }
 .pd-body { margin: 0; max-width: 38em; font-size: 16px; font-weight: 500; line-height: 1.55; opacity: 0.85; }
@@ -47,7 +48,7 @@
 /* Über mich */
 .pd-about__grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 40px; align-items: start; }
 .pd-about__text { display: flex; flex-direction: column; gap: 28px; }
-.pd-about__text .pd-big { margin-bottom: 20px; }
+.pd-about__text .pd-big { margin-bottom: 12px; }
 .pd-about__badge { position: relative; height: clamp(560px, 52vw, 760px); margin-top: -28px; }
 .pd-links { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 8px; }
 .pd-link {
@@ -59,12 +60,12 @@
 .pd-link__arrow { width: 0.85em; height: 0.85em; transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1); }
 @media (hover: hover) { .pd-link:hover .pd-link__arrow { transform: translate(2px, -2px); } }
 
-.pd-stats { list-style: none; margin: 72px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.pd-stats { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; text-align: center; }
 .pd-stats strong { display: block; font-size: clamp(56px, 7vw, 120px); font-weight: 900; line-height: 0.9; letter-spacing: -0.04em; }
 .pd-stats span { display: block; margin-top: 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 
 /* Kompetenzfelder: Wortliste füllt die Breite (DEVELOPMENT = volle Breite) */
-.pd-fields { container-type: inline-size; padding-bottom: 96px; }
+.pd-fields { container-type: inline-size; padding-bottom: clamp(32px, 3.5vw, 56px); }
 .pd-fields__list {
   margin: 0; font-weight: 900; text-transform: uppercase;
   font-size: 9.5cqi; line-height: 0.92; letter-spacing: -0.035em;
@@ -73,18 +74,20 @@
 .pd-fields__claim { margin-top: 56px; }
 
 /* Können */
-.pd-skills .pd-big { margin-bottom: 56px; }
-.pd-skills__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
-.pd-tools { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 16px; }
-.pd-tool { display: flex; flex-direction: column; gap: 10px; }
+/* Ein gemeinsames 9-Spalten-Raster: Gruppen à 3 Spalten und „Außerdem“ stehen exakt untereinander */
+.pd-skills { --g: 24px; }
+.pd-skills .pd-big { margin-bottom: 48px; }
+.pd-skills__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px var(--g); }
+.pd-tools { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px var(--g); }
+.pd-tool { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
 .pd-tool__icon { width: 34px; height: 34px; }
 .pd-tool__adobe {
   display: grid; place-items: center; white-space: nowrap; width: 34px; height: 34px; box-sizing: border-box;
   border: 2px solid currentColor; border-radius: 8px; font-size: 15px; font-weight: 700; letter-spacing: -0.02em;
 }
 .pd-tool__name { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.pd-skills__more { margin-top: 56px; }
-.pd-tools--row { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.pd-skills__more { margin-top: 48px; }
+.pd-tools--row { grid-template-columns: repeat(9, minmax(0, 1fr)); }
 
 /* Werdegang */
 .pd-path .pd-big { margin-bottom: 56px; }
@@ -107,21 +110,24 @@
   .pd-about__grid { grid-template-columns: minmax(0, 1fr); }
   .pd-about__text .pd-big { font-size: min(12cqi, 150px); }
   .pd-about__badge { height: 600px; margin-top: 0; }
-  .pd-skills__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pd-tools--row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pd-skills__grid { grid-template-columns: minmax(0, 1fr); }
+  .pd-tools { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .pd-tools--row { grid-template-columns: repeat(9, minmax(0, 1fr)); }
   .pd-path__grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
 /* Handy */
 @media (max-width: 809.98px) {
-  .pd-sec { padding-bottom: 80px; }
+  .pd-sec { padding-top: 48px; padding-bottom: 56px; }
   .pd-big { font-size: 14cqi; }
   .pd-about__text .pd-big { font-size: 19cqi; }
   .pd-fields__list { font-size: 12.5cqi; }
   .pd-about__grid { grid-template-columns: minmax(0, 1fr); }
   .pd-about__badge { height: 540px; margin-top: 16px; }
+  .pd { --gut: 24px; }
   .pd-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; margin-top: 40px; }
+  .pd-sec--dark { padding-left: var(--gut); padding-right: var(--gut); }
   .pd-skills__grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .pd-tools--row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pd-tools, .pd-tools--row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pd-entry { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .pd-glow--about { width: 160vw; height: 70vw; left: -60vw; }
   .pd-glow--fields { width: 130vw; height: 30vw; right: -40vw; }
@@ -129,7 +135,10 @@
 
 /* Übergänge: dunkle Bereiche als abgerundete Flächen, die auf dem hellen Grund liegen (kein harter Schnitt) */
 .pd { background: var(--pl); padding-top: 24px; }
-.pd-sec--dark { margin: 0 12px; border-radius: 40px; }
+.pd-sec--dark { margin: 0; border-radius: 0; }   /* volle Breite, eckig */
 .pd-sec--dark + .pd-sec--light, .pd-sec--light + .pd-sec--dark { margin-top: 0; }
 .pd-sec--light { padding-top: 56px; }
-@media (max-width: 809.98px) { .pd-sec--dark { margin: 0 8px; border-radius: 28px; } .pd { padding-top: 12px; } }
+@media (max-width: 809.98px) { .pd { padding-top: 12px; } }
+
+/* Können: alle Icons mittig in ihrer Spalte, Gruppentitel über ihren Spalten zentriert */
+.pd-skills__grid .pd-kicker, .pd-skills__more .pd-kicker { text-align: center; }
