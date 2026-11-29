@@ -7,7 +7,7 @@ import { lenis } from './smoothScroll'
 // Erreichbar über den Menüpunkt „Kontakt“ und /#kontakt – alte Links auf /contact landen hier.
 const EMAIL = 'andreas.trojer@gmail.com'
 const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent('Anfrage über andreastrojer.at')}`
-const CV = '/Lebenslauf_Andreas_Trojer.pdf?v=20261113'
+const CV = '/Lebenslauf_Andreas_Trojer.pdf?v=20261129'
 const LOGO = '/assets-framerusercontent-com/images/YoHwlzW0DngKFOXEK6rsGwIjaWg.svg' // AJ-Monogramm (hell)
 
 const PROFILES = [

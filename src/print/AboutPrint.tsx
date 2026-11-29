@@ -6,7 +6,7 @@ import './print.css'
 // große Geist-Black-Versalien, Deep Twilight / Platinum, weiche blaue Farbverläufe, echte Tool-Logos.
 // Ersetzt die Framer-Bereiche „About Section“ und „Service Section“ (in index.css ausgeblendet).
 
-const CV = '/Lebenslauf_Andreas_Trojer.pdf?v=20261113'
+const CV = '/Lebenslauf_Andreas_Trojer.pdf?v=20261129'
 const LINKEDIN = 'https://www.linkedin.com/in/andreas-trojer-7981a0377/'
 
 const STATS: [string, string][] = [
