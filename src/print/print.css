@@ -22,7 +22,7 @@
   filter: blur(34px);
 }
 .pd-glow--about  { width: 46vw; height: 11vw; right: -14vw; top: 46%; --r: -10deg; }
-.pd-glow--fields { width: 78vw; height: 15vw; right: -14vw; top: 30%; --r: -8deg; }
+.pd-glow--fields { width: 60vw; height: 12vw; right: -12vw; top: 38%; --r: -8deg; }
 .pd-glow--skills { width: 52vw; height: 11vw; right: -14vw; top: 9%; --r: -6deg; }
 .pd-glow--path   { width: 60vw; height: 11vw; right: -22vw; top: 18%; --r: -6deg; }
 
@@ -68,7 +68,7 @@
 .pd-fields { container-type: inline-size; padding-bottom: clamp(32px, 3.5vw, 56px); }
 .pd-fields__list {
   margin: 0; font-weight: 900; text-transform: uppercase;
-  font-size: 9.5cqi; line-height: 0.92; letter-spacing: -0.035em;
+  font-size: min(6.2cqi, 96px); line-height: 0.95; letter-spacing: -0.03em;
 }
 .pd-fields__list > span { display: block; }
 .pd-fields__claim { margin-top: 56px; }
@@ -120,7 +120,7 @@
   .pd-sec { padding-top: 48px; padding-bottom: 56px; }
   .pd-big { font-size: 14cqi; }
   .pd-about__text .pd-big { font-size: 19cqi; }
-  .pd-fields__list { font-size: 12.5cqi; }
+  .pd-fields__list { font-size: 10cqi; }
   .pd-about__grid { grid-template-columns: minmax(0, 1fr); }
   .pd-about__badge { height: 540px; margin-top: 16px; }
   .pd { --gut: 24px; }
@@ -130,7 +130,7 @@
   .pd-tools, .pd-tools--row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pd-entry { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .pd-glow--about { width: 120vw; height: 34vw; left: auto; right: -50vw; top: 58%; }
-  .pd-glow--fields { width: 130vw; height: 30vw; right: -40vw; }
+  .pd-glow--fields { width: 90vw; height: 22vw; right: -55vw; top: 40%; }
 }
 
 /* Übergänge: dunkle Bereiche als abgerundete Flächen, die auf dem hellen Grund liegen (kein harter Schnitt) */
