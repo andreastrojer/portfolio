@@ -21,7 +21,7 @@
   -webkit-mask: radial-gradient(closest-side, #000 35%, transparent 100%); mask: radial-gradient(closest-side, #000 35%, transparent 100%);
   filter: blur(34px);
 }
-.pd-glow--about  { width: 95vw; height: 34vw; left: -28vw; top: 52%; --r: -18deg; opacity: 0.9; }
+.pd-glow--about  { width: 46vw; height: 11vw; right: -14vw; top: 46%; --r: -10deg; }
 .pd-glow--fields { width: 78vw; height: 15vw; right: -14vw; top: 30%; --r: -8deg; }
 .pd-glow--skills { width: 85vw; height: 26vw; right: -30vw; top: 8%; --r: 14deg; opacity: 0.85; }
 .pd-glow--path   { width: 60vw; height: 11vw; right: -22vw; top: 18%; --r: -6deg; }
@@ -129,7 +129,7 @@
   .pd-skills__grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .pd-tools, .pd-tools--row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pd-entry { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .pd-glow--about { width: 160vw; height: 70vw; left: -60vw; }
+  .pd-glow--about { width: 120vw; height: 34vw; left: auto; right: -50vw; top: 58%; }
   .pd-glow--fields { width: 130vw; height: 30vw; right: -40vw; }
 }
 
@@ -142,3 +142,13 @@
 
 /* Können: alle Icons mittig in ihrer Spalte, Gruppentitel über ihren Spalten zentriert */
 .pd-skills__grid .pd-kicker, .pd-skills__more .pd-kicker { text-align: center; }
+
+/* Ausweis (statisches Bild aus dem Lebenslauf) – hängt am Band, pendelt ganz leicht */
+.pd-about__badge { display: flex; justify-content: center; height: clamp(640px, 60vw, 880px); margin-top: calc(-1 * clamp(56px, 6vw, 88px)); }
+.pd-badge { position: relative; height: 100%; aspect-ratio: 600 / 1547; transform-origin: 50% 0; animation: pd-swing 7s ease-in-out infinite; }
+.pd-badge__img { display: block; width: 100%; height: 100%; }
+.pd-badge__logo { position: absolute; left: 19.74%; top: 64.59%; width: 10.29%; height: auto; }
+@keyframes pd-swing { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
+@media (prefers-reduced-motion: reduce) { .pd-badge { animation: none; } }
+@media (max-width: 1199.98px) { .pd-about__badge { margin-top: 0; height: 620px; } }
+@media (max-width: 809.98px) { .pd-about__badge { height: 520px; } }

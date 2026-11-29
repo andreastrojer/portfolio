@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
-import LanyardBadge from '../framer/lanyard-badge'
+import { useEffect, useRef } from 'react'
 import { ICON_NAMES, ICON_PATHS } from './icons'
 import './print.css'
 
@@ -98,8 +97,6 @@ const Arrow = () => (
 
 export default function AboutPrint() {
   const root = useRef<HTMLDivElement>(null)
-  // Ausweis am Handy etwas kleiner (wie in Framer: 260 statt 300)
-  const [cardW] = useState(() => (typeof window !== 'undefined' && window.innerWidth < 810 ? 240 : 300))
 
   // Inhalte beim Hineinscrollen weich einblenden
   useEffect(() => {
@@ -115,7 +112,7 @@ export default function AboutPrint() {
   return (
     <div ref={root} className="pd">
       {/* ───────── Über mich · dunkel ───────── */}
-      <section id="ueber-mich" className="pd-sec pd-sec--dark pd-about">
+      <section id="ueber-mich" className="pd-sec pd-sec--light pd-about">
         <div className="pd-glow pd-glow--about" aria-hidden="true" />
         <div className="pd-about__grid">
           <div className="pd-about__text">
@@ -141,28 +138,12 @@ export default function AboutPrint() {
               </a>
             </div>
           </div>
-          <div className="pd-about__badge">
-            <LanyardBadge
-              cardWidth={cardW}
-              content={{
-                attendeeName: 'Andreas Trojer', backText: '', barcodeValue: 'AT2026HTL0005', eventDate: '', eventName: '',
-                strapText: '', ticketNumber: 'A-9871', ticketType: 'IT-Medientechnik',
-              }}
-              foil gloss motion
-              height="100%"
-              width="100%"
-              ink="rgb(228, 231, 237)"
-              logo={{ src: '/assets-framerusercontent-com/images/GadI9ksKKOv5ey1vOcTIFlGaj0.svg', alt: '' }}
-              logoColor="rgba(0, 0, 0, 0)"
-              logoSize={130}
-              metaFont={{ fontFamily: '"Inter", "Inter Placeholder", sans-serif', fontSize: '22px', fontStyle: 'normal', fontWeight: 400, letterSpacing: '0.01em', lineHeight: '1.2em' }}
-              nameFont={{ fontFamily: '"Inter", "Inter Placeholder", sans-serif', fontSize: '108px', fontStyle: 'normal', fontWeight: 600, letterSpacing: '-0.045em', lineHeight: '1em' }}
-              numberFont={{ fontFamily: '"Inter", "Inter Placeholder", sans-serif', fontSize: '48px', fontStyle: 'normal', fontWeight: 600, letterSpacing: '-0.04em', lineHeight: '1em' }}
-              paper="rgb(16, 27, 33)"
-              strapColor="rgb(150, 157, 170)"
-              strapInk="rgb(228, 231, 237)"
-              style={{ width: '100%', height: '100%' }}
-            />
+          {/* Ausweis wie im Lebenslauf: Kunststoffhülle, Foto, dunkles Logo, Band in Website-Grau */}
+          <div className="pd-about__badge" aria-hidden="true">
+            <div className="pd-badge">
+              <img className="pd-badge__img" src="/badge-print.webp" alt="" width={600} height={1547} loading="lazy" decoding="async" />
+              <img className="pd-badge__logo" src="/assets-framerusercontent-com/images/GadI9ksKKOv5ey1vOcTIFlGaj0.svg" alt="" />
+            </div>
           </div>
         </div>
         <ul className="pd-stats">
