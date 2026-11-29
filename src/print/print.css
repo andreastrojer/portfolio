@@ -160,3 +160,30 @@
   .pd-tool__icon, .pd-tool__adobe { transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1); }
   .pd-tool:hover .pd-tool__icon, .pd-tool:hover .pd-tool__adobe { transform: translateY(-3px); }
 }
+
+/* Kompetenzfelder als Laufband (läuft gegen die Richtung des Footer-Bands) */
+.pd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pd-marquee { position: relative; overflow: hidden; background: var(--tw); color: var(--pl); padding: clamp(18px, 2vw, 28px) 0; }
+.pd-marquee__track { display: flex; width: max-content; animation: pd-marquee 40s linear infinite reverse; }
+.pd-marquee__half { display: flex; flex: none; }
+.pd-marquee__item {
+  display: inline-flex; align-items: center; white-space: nowrap;
+  font-size: clamp(40px, 6.2vw, 96px); font-weight: 900; text-transform: uppercase; letter-spacing: -0.035em; line-height: 1;
+}
+.pd-marquee__star { flex: none; width: 0.42em; height: 0.42em; margin: 0 0.55em; color: #6f86e0; }
+@keyframes pd-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (hover: hover) { .pd-marquee:hover .pd-marquee__track { animation-play-state: paused; } }
+@media (prefers-reduced-motion: reduce) { .pd-marquee__track { animation: none; } }
+
+/* ───────── Einheitlicher Rhythmus: jeder Bereich oben und unten gleich viel Luft ───────── */
+.pd { --sp: clamp(64px, 7vw, 104px); padding-top: 0; }
+.pd-sec, .pd-sec--light, .pd-sec--dark, .pd-fields { padding-top: var(--sp); padding-bottom: var(--sp); }
+.pd-big, .pd-about__text .pd-big { margin-top: -0.15em; }                 /* Versal-Oberkante = Bereichskante */
+.pd-sec--light + .pd-sec--light { padding-top: 0; }                         /* zwei helle Bereiche: Abstand nur einmal */
+.pd-skills .pd-big, .pd-path .pd-big { margin-bottom: calc(var(--sp) * 0.5); }
+.pd-stats { margin-top: calc(var(--sp) * 0.6); }
+.pd-path__col > .pd-entry:last-child { padding-bottom: 0; }
+.pd-marquee { padding: calc(var(--sp) * 0.28) 0; }
+@media (max-width: 809.98px) { .pd { --sp: 56px; } }
+/* Über mich: das Projekt-Raster darüber bringt schon ~64 px Luft mit → zusammen wieder genau ein Abstand */
+.pd-about { padding-top: max(0px, calc(var(--sp) - 64px)); }

@@ -16,7 +16,7 @@ const STATS: [string, string][] = [
   ['05', 'Kompetenzfelder'],
 ]
 
-const FIELDS = ['Web-App', 'Development', 'Web Design', 'Printmedien', 'Branding', 'Product', 'Design']
+const FIELDS = ['Web-App Development', 'Web Design', 'Printmedien', 'Branding', 'Product Design']
 
 const SKILLS: [string, string[]][] = [
   ['Design', ['figma', 'id', 'ai', 'ps', 'xd', 'blender']],
@@ -156,14 +156,23 @@ export default function AboutPrint() {
         </ul>
       </section>
 
-      {/* ───────── Kompetenzfelder · hell, Wortliste mit Farbverlauf ───────── */}
-      <section className="pd-sec pd-sec--light pd-fields">
-        <div className="pd-glow pd-glow--fields" aria-hidden="true" />
-        <h2 className="pd-fields__list pd-reveal">
-          {FIELDS.map((w) => (
-            <span key={w}>{w}</span>
+      {/* ───────── Kompetenzfelder · Laufband in Deep Twilight ───────── */}
+      <section className="pd-marquee" aria-label="Kompetenzfelder">
+        <h2 className="pd-sr">Kompetenzfelder: {FIELDS.join(', ')}</h2>
+        <div className="pd-marquee__track" aria-hidden="true">
+          {[0, 1].map((h) => (
+            <span key={h} className="pd-marquee__half">
+              {[...FIELDS, ...FIELDS].map((w, i) => (
+                <span key={i} className="pd-marquee__item">
+                  {w}
+                  <svg className="pd-marquee__star" viewBox="0 0 24 24">
+                    <path d="M12 0c.7 6.4 5.6 11.3 12 12-6.4.7-11.3 5.6-12 12-.7-6.4-5.6-11.3-12-12C6.4 11.3 11.3 6.4 12 0z" fill="currentColor" />
+                  </svg>
+                </span>
+              ))}
+            </span>
           ))}
-        </h2>
+        </div>
       </section>
 
       {/* ───────── Können · dunkel, echte Logos ───────── */}
