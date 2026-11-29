@@ -167,7 +167,7 @@ export default function AboutPrint() {
       </section>
 
       {/* ───────── Können · dunkel, echte Logos ───────── */}
-      <section className="pd-sec pd-sec--dark pd-skills">
+      <section className="pd-sec pd-sec--light pd-skills">
         <div className="pd-glow pd-glow--skills" aria-hidden="true" />
         <h2 className="pd-big pd-reveal">Können</h2>
         <div className="pd-skills__grid">
