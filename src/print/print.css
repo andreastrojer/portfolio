@@ -170,7 +170,7 @@
   display: inline-flex; align-items: center; white-space: nowrap;
   font-size: clamp(40px, 6.2vw, 96px); font-weight: 900; text-transform: uppercase; letter-spacing: -0.035em; line-height: 1;
 }
-.pd-marquee__star { flex: none; width: 0.42em; height: 0.42em; margin: 0 0.55em; color: #6f86e0; }
+.pd-marquee__logo { flex: none; height: 0.62em; width: auto; margin: 0 0.5em; }
 @keyframes pd-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (hover: hover) { .pd-marquee:hover .pd-marquee__track { animation-play-state: paused; } }
 @media (prefers-reduced-motion: reduce) { .pd-marquee__track { animation: none; } }
@@ -179,7 +179,11 @@
 .pd { --sp: clamp(64px, 7vw, 104px); padding-top: 0; }
 .pd-sec, .pd-sec--light, .pd-sec--dark, .pd-fields { padding-top: var(--sp); padding-bottom: var(--sp); }
 .pd-big, .pd-about__text .pd-big { margin-top: -0.15em; }                 /* Versal-Oberkante = Bereichskante */
-.pd-sec--light + .pd-sec--light { padding-top: 0; }                         /* zwei helle Bereiche: Abstand nur einmal */
+/* zwei helle Bereiche: Abstand nur einmal. Überschrift nicht nach oben ziehen (sonst schneidet die Kante sie ab),
+   dafür unten beim Bereich davor die Versal-Oberlänge abziehen */
+.pd-sec--light + .pd-sec--light { padding-top: 0; }
+.pd-sec--light + .pd-sec--light .pd-big { margin-top: 0; }
+.pd-sec--light:has(+ .pd-sec--light) { padding-bottom: calc(var(--sp) - min(10.5cqi, 168px) * 0.15); }
 .pd-skills .pd-big, .pd-path .pd-big { margin-bottom: calc(var(--sp) * 0.5); }
 .pd-stats { margin-top: calc(var(--sp) * 0.6); }
 .pd-path__col > .pd-entry:last-child { padding-bottom: 0; }

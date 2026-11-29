@@ -632,13 +632,10 @@ main[data-page="home"] [data-framer-name="Service Section"] { display: none !imp
   .cf__grid, .cf__bottom { padding-left: 24px; padding-right: 24px; }
 }
 
-/* ───────── Hero im Print-Design: Foto läuft in Deep Twilight aus, blaues Leuchten hinter dem Namen ───────── */
-main[data-page="home"] [data-framer-name="Hero Section"] { background: #04004a !important; }
+/* ───────── Hero: Foto läuft unten in Dunkel (#101B21) aus ───────── */
+main[data-page="home"] [data-framer-name="Hero Section"] { background: #101b21 !important; }
 main[data-page="home"] [data-framer-name="Hero Section"] > .framer-1merria::after {
-  background:
-    radial-gradient(ellipse 55% 26% at 18% 102%, rgba(84, 110, 214, 0.7), rgba(40, 52, 160, 0.45) 45%, rgba(4, 0, 74, 0) 100%),
-    radial-gradient(ellipse 40% 22% at 92% 100%, rgba(60, 80, 190, 0.45), rgba(4, 0, 74, 0) 100%),
-    linear-gradient(to bottom, rgba(4, 0, 74, 0) 60%, rgba(4, 0, 74, 0.6) 76%, rgba(4, 0, 74, 0.94) 90%, #04004a 99%) !important;
+  background: linear-gradient(to bottom, rgba(16, 27, 33, 0) 60%, rgba(16, 27, 33, 0.6) 76%, rgba(16, 27, 33, 0.94) 90%, #101b21 99%) !important;
 }
 .m-hero__eyebrow { font-weight: 700 !important; letter-spacing: 0.08em !important; color: rgba(228, 231, 237, 0.85) !important; }
 .m-hero__name { color: #e4e7ed; letter-spacing: -0.035em; }

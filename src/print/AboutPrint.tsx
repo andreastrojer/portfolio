@@ -165,9 +165,7 @@ export default function AboutPrint() {
               {[...FIELDS, ...FIELDS].map((w, i) => (
                 <span key={i} className="pd-marquee__item">
                   {w}
-                  <svg className="pd-marquee__star" viewBox="0 0 24 24">
-                    <path d="M12 0c.7 6.4 5.6 11.3 12 12-6.4.7-11.3 5.6-12 12-.7-6.4-5.6-11.3-12-12C6.4 11.3 11.3 6.4 12 0z" fill="currentColor" />
-                  </svg>
+                  <img className="pd-marquee__logo" src="/assets-framerusercontent-com/images/YoHwlzW0DngKFOXEK6rsGwIjaWg.svg" alt="" />
                 </span>
               ))}
             </span>
