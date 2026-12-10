@@ -7,7 +7,7 @@ import { prettyPath } from './slugs'
 // Sprungziele innerhalb einer Seite (/#ueber-mich, /#kontakt). Framer-Bereiche haben keine
 // eigene id – daher hier über ihren Namen gefunden.
 const TARGETS: Record<string, string> = {
-  'ueber-mich': '#ueber-mich',
+  'ueber-mich': '[data-framer-name="About Section"]',
   kontakt: '#kontakt',
 }
 export function findTarget(hash: string) {

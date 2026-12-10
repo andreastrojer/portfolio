@@ -595,43 +595,6 @@ main[data-page="detail"] [data-framer-name="Hero Section"] {
 [data-framer-name="Service Section"] [data-framer-name="Wrapper"] { gap: 16px !important; }
 [data-framer-name="Service Section"] h1 { --framer-text-color: #04004a !important; color: #04004a !important; }
 
-/* Startseite: Framer-Bereiche „About“ und „Service“ werden durch src/print/AboutPrint.tsx ersetzt */
-main[data-page="home"] [data-framer-name="About Section"],
-main[data-page="home"] [data-framer-name="Service Section"] { display: none !important; }
-
-/* Footer (Kontakt) im Print-Design: Deep Twilight mit blauem Leuchten, Schrift Platinum */
-.cf { background: #04004a; color: #e4e7ed; overflow: hidden; isolation: isolate; }
-.cf::before {
-  content: ""; position: absolute; z-index: -1; pointer-events: none;
-  width: 90vw; height: 30vw; right: -25vw; bottom: -6vw; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(84, 110, 214, 0.9), rgba(40, 52, 160, 0.7) 45%, rgba(4, 0, 74, 0) 100%);
-  filter: blur(60px); transform: rotate(-12deg);
-}
-.cf__band { background: transparent; color: #e4e7ed; padding-top: 56px; border-radius: 0; }
-.cf__label { color: rgba(228, 231, 237, 0.6); font-weight: 700; letter-spacing: 0.08em; font-size: 12px; }
-.cf__link, .cf__text { color: #e4e7ed; }
-.cf__sub { color: rgba(228, 231, 237, 0.7); }
-.cf__bottom { color: rgba(228, 231, 237, 0.6); padding-bottom: 32px; }
-.cf__bottom button:hover { color: #e4e7ed; }
-.cf__band:focus-visible { outline-color: #e4e7ed; }
-@media (hover: hover) { .cf__band:hover { background: rgba(16, 27, 33, 0.35); } }
-
-/* Footer: oben abgerundet, liegt auf dem hellen Grund wie die dunklen Bereiche darüber */
-/* Fläche als Pseudo-Element, damit der Rand außen hell bleibt (nicht die Seitenfarbe dahinter) */
-.cf { margin: 0; padding: 0; background: #04004a; }
-.cf::after {
-  content: ""; position: absolute; inset: 0; z-index: -2; border-radius: 0;
-  background: radial-gradient(ellipse 45% 70% at 88% 100%, rgba(84, 110, 214, 0.8), rgba(40, 52, 160, 0.5) 45%, rgba(4, 0, 74, 0) 100%), #04004a;
-}
-.cf::before { display: none; }
-.cf__band { clip-path: none; }
-.cf__grid, .cf__bottom { padding-left: 40px; padding-right: 40px; }
-@media (max-width: 809.98px) {
-  .cf { padding: 0; }
-  .cf::after { inset: 0; border-radius: 0; }
-  .cf__grid, .cf__bottom { padding-left: 24px; padding-right: 24px; }
-}
-
 /* ───────── Hero: Foto läuft unten in Dunkel (#101B21) aus ───────── */
 main[data-page="home"] [data-framer-name="Hero Section"] { background: #101b21 !important; }
 main[data-page="home"] [data-framer-name="Hero Section"] > .framer-1merria::after {
@@ -639,3 +602,33 @@ main[data-page="home"] [data-framer-name="Hero Section"] > .framer-1merria::afte
 }
 .m-hero__eyebrow { font-weight: 700 !important; letter-spacing: 0.08em !important; color: rgba(228, 231, 237, 0.85) !important; }
 .m-hero__name { color: #e4e7ed; letter-spacing: -0.035em; }
+
+/* ───────── Farben aus dem Print-Design (Layout bleibt Framer) ───────── */
+/* Über mich + Kompetenzfelder: weiche blaue Leuchten im Hintergrund */
+main[data-page="home"] [data-framer-name="About Section"],
+main[data-page="home"] [data-framer-name="Service Section"] { position: relative; overflow: hidden; isolation: isolate; }
+main[data-page="home"] [data-framer-name="About Section"]::before,
+main[data-page="home"] [data-framer-name="Service Section"]::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none; border-radius: 50%;
+  background: linear-gradient(90deg, #04004a 0%, #1f2d8f 30%, #4f66c9 62%, rgba(190, 199, 236, 0.9) 85%, rgba(228, 231, 237, 0) 100%);
+  -webkit-mask: radial-gradient(closest-side, #000 35%, transparent 100%); mask: radial-gradient(closest-side, #000 35%, transparent 100%);
+  filter: blur(40px); opacity: 0.55;
+}
+main[data-page="home"] [data-framer-name="About Section"]::before { width: 55vw; height: 12vw; left: -22vw; top: 62%; transform: rotate(-12deg); }
+main[data-page="home"] [data-framer-name="Service Section"]::before { width: 60vw; height: 13vw; right: -16vw; top: 30%; transform: rotate(-8deg); }
+
+/* Kontakt-Footer: Deep Twilight mit blauem Leuchten, Schrift Platinum */
+.cf { position: relative; overflow: hidden; isolation: isolate; color: #e4e7ed;
+  background: radial-gradient(ellipse 45% 70% at 88% 100%, rgba(84, 110, 214, 0.8), rgba(40, 52, 160, 0.5) 45%, rgba(4, 0, 74, 0) 100%), #04004a; }
+.cf__band { background: transparent; color: #e4e7ed; padding-top: 56px; }
+.cf__label { color: rgba(228, 231, 237, 0.6); }
+.cf__link, .cf__text { color: #e4e7ed; }
+.cf__sub { color: rgba(228, 231, 237, 0.7); }
+.cf__bottom { color: rgba(228, 231, 237, 0.6); }
+.cf__bottom button:hover { color: #e4e7ed; }
+.cf__band:focus-visible { outline-color: #e4e7ed; }
+@media (hover: hover) { .cf__band:hover { background: rgba(16, 27, 33, 0.35); } }
+@media (max-width: 809.98px) {
+  main[data-page="home"] [data-framer-name="About Section"]::before { width: 120vw; height: 30vw; left: -60vw; top: 40%; }
+  main[data-page="home"] [data-framer-name="Service Section"]::before { width: 110vw; height: 28vw; right: -50vw; }
+}
